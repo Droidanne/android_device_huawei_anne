@@ -10,12 +10,9 @@ DEVICE_PATH := device/huawei/anne
 ## Include common BoardConfig
 include device/huawei/hi6250-9-common/BoardConfigCommon.mk
 
-# The Android 16 kernel is built separately from android_kernel_huawei_hi6250.
-# Copy its Image.gz artifact to prebuilt/Image.gz before building the ROM.
-TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
-
-# Keep the P20 Lite boot image layout and kernel command line identical to
-# the device's known mkbootimg parameters. This image has no ramdisk.
+# The Android 16 kernel is built separately by the kernel CI workflow.
+# The device-specific boot-image makefile stages prebuilt/Image.gz into
+# INSTALLED_KERNEL_TARGET and packages it with the original Huawei layout.
 BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/tools/mkbootimg.mk
 
 # Partitions
