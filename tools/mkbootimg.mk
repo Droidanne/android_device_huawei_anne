@@ -19,7 +19,7 @@ HW_MKBOOTIMG := $(COMMON_PATH)/tools/mkbootimg
 
 # The kernel is built in the dedicated kernel CI workflow.
 # Stage the prebuilt Image.gz at device/huawei/anne/prebuilt/Image.gz.
-ANNE_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
+ANNE_PREBUILT_KERNEL := $(TARGET_PREBUILT_KERNEL)
 
 $(INSTALLED_KERNEL_TARGET): $(ANNE_PREBUILT_KERNEL)
 	$(hide) mkdir -p $(dir $@)
