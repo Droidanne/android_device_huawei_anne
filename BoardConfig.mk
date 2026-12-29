@@ -10,6 +10,14 @@ DEVICE_PATH := device/huawei/anne
 ## Include common BoardConfig
 include device/huawei/hi6250-9-common/BoardConfigCommon.mk
 
+# The Android 16 kernel is built separately from android_kernel_huawei_hi6250.
+# Copy its Image.gz artifact to prebuilt/Image.gz before building the ROM.
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
+
+# Keep the P20 Lite boot image layout and kernel command line identical to
+# the device's known mkbootimg parameters. This image has no ramdisk.
+BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/tools/mkbootimg.mk
+
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE      := 25165824 # mmcblk0p31 (24576*1024)
 BOARD_CACHEIMAGE_PARTITION_SIZE     := 134217728 # mmcblk0p43 (131072*1024)
