@@ -7,6 +7,9 @@
 ## Device Path
 DEVICE_PATH := device/huawei/anne
 
+## Original shipping API level (Android 8.0 / API 26)
+PRODUCT_SHIPPING_API_LEVEL := 26
+
 ## Inherit common device
 $(call inherit-product, device/huawei/hi6250-9-common/common.mk)
 
