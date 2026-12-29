@@ -4,6 +4,11 @@
 #
 # Huawei P20 Lite (anne) blob extraction for LineageOS 23.2.
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools' / 'extract-utils'))
+
 from extract_utils.fixups_blob import blob_fixup, blob_fixups_user_type
 from extract_utils.fixups_lib import lib_fixups
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
@@ -188,8 +193,12 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('gb2312', 'iso-8859-1')
         .regex_replace('GB2312', 'iso-8859-1')
         .regex_replace('xmlversion', 'xml version'),
+    'odm/etc/libnfc-brcm.conf': blob_fixup()
+        .regex_replace(r'/data/nfc', r'/data/vendor/nfc'),
     'odm/etc/libnfc-nci.conf': blob_fixup()
         .regex_replace(r'/data/nfc', r'/data/vendor/nfc'),
+    'odm/etc/libnfc-nxp.conf': blob_fixup()
+        .regex_replace(r'libpn551_fw_10_05_03_64bits.so', r'libpn551_fw.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
