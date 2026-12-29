@@ -11,6 +11,7 @@ DEVICE_PATH := device/huawei/anne
 include device/huawei/hi6250-9-common/BoardConfigCommon.mk
 
 # The Android 16 kernel is built separately by the kernel CI workflow.
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
 # The device-specific boot-image makefile stages prebuilt/Image.gz into
 # INSTALLED_KERNEL_TARGET and packages it with the original Huawei layout.
 BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/tools/mkbootimg.mk
