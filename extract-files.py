@@ -193,12 +193,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('gb2312', 'iso-8859-1')
         .regex_replace('GB2312', 'iso-8859-1')
         .regex_replace('xmlversion', 'xml version'),
-    'odm/etc/libnfc-brcm.conf': blob_fixup()
-        .regex_replace(r'/data/nfc', r'/data/vendor/nfc'),
     'odm/etc/libnfc-nci.conf': blob_fixup()
         .regex_replace(r'/data/nfc', r'/data/vendor/nfc'),
-    'odm/etc/libnfc-nxp.conf': blob_fixup()
-        .regex_replace(r'libpn551_fw_10_05_03_64bits.so', r'libpn551_fw.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
