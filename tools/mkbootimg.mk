@@ -26,7 +26,7 @@ $(INSTALLED_KERNEL_TARGET): $(ANNE_PREBUILT_KERNEL)
 	$(hide) cp $(ANNE_PREBUILT_KERNEL) $@
 
 
-INTERNAL_CUSTOM_BOOTIMAGE_ARGS := --base $(BOARD_KERNEL_BASE) --pagesize $(BOARD_KERNEL_PAGESIZE) --kernel $(INSTALLED_KERNEL_TARGET) --cmdline "$(BOARD_KERNEL_CMDLINE) buildvariant=user" --header_version 0
+INTERNAL_CUSTOM_BOOTIMAGE_ARGS := --base $(BOARD_KERNEL_BASE) --pagesize $(BOARD_KERNEL_PAGESIZE) --kernel $(INSTALLED_KERNEL_TARGET) --cmdline "$(BOARD_KERNEL_CMDLINE) buildvariant=$(TARGET_BUILD_VARIANT)" --header_version 0
 
 # P20 Lite boot image is kernel-only; no ramdisk or second stage.
 
