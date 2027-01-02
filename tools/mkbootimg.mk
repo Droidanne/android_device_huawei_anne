@@ -17,15 +17,6 @@ HW_MKBOOTIMG := $(COMMON_PATH)/tools/mkbootimg
 # kernel.img
 #
 
-# The kernel is built in the dedicated kernel CI workflow.
-# Stage the prebuilt Image.gz at device/huawei/anne/prebuilt/Image.gz.
-ANNE_PREBUILT_KERNEL := $(TARGET_PREBUILT_KERNEL)
-
-$(INSTALLED_KERNEL_TARGET): $(ANNE_PREBUILT_KERNEL)
-	$(hide) mkdir -p $(dir $@)
-	$(hide) cp $(ANNE_PREBUILT_KERNEL) $@
-
-
 INTERNAL_CUSTOM_BOOTIMAGE_ARGS := --base $(BOARD_KERNEL_BASE) --pagesize $(BOARD_KERNEL_PAGESIZE) --kernel $(INSTALLED_KERNEL_TARGET) --cmdline "$(BOARD_KERNEL_CMDLINE) buildvariant=$(TARGET_BUILD_VARIANT)" --header_version 0
 
 # P20 Lite boot image is kernel-only; no ramdisk or second stage.
