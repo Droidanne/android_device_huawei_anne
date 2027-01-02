@@ -28,7 +28,5 @@ The `lineage-23.2` branch is the Android 16 QPR2 bring-up branch for `anne`.
 
 - The stock EMUI 9.1 vendor blobs are retained and compatibility fixups are applied by `extract-files.py`.
 - The device uses the Python extract utilities from LineageOS 22+.
-- The ROM build consumes the separately built `Image.gz` at `prebuilt/Image.gz`.
+- The ROM build compiles the kernel from `kernel/huawei/hi6250-9` with Linaro GCC 7.
 - The device-specific boot-image recipe preserves the original Huawei base address, command line, load offsets, and legacy header v0. It does not add a ramdisk or second-stage image.
-
-See `prebuilt/README.md` for the kernel artifact placement.

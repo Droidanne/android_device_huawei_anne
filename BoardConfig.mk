@@ -10,12 +10,12 @@ DEVICE_PATH := device/huawei/anne
 ## Include common BoardConfig
 include device/huawei/hi6250-9-common/BoardConfigCommon.mk
 
-# The Android 16 kernel is built separately by the kernel CI workflow.
-# Skip LineageOS's in-tree kernel copy rule; tools/mkbootimg.mk stages this prebuilt.
-TARGET_NO_KERNEL_OVERRIDE := true
-TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
-# The device-specific boot-image makefile stages prebuilt/Image.gz into
-# INSTALLED_KERNEL_TARGET and packages it with the original Huawei layout.
+# Kernel
+# The 4.9 kernel is only known to compile with GCC 7, not LineageOS's clang or GCC 4.9.
+TARGET_KERNEL_CLANG_COMPILE := false
+TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-gnu-
+KERNEL_TOOLCHAIN := $(abspath prebuilts/gcc/linux-x86/aarch64/aarch64-linaro-7/bin)
+# Packages the kernel with the original Huawei boot image layout.
 BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/tools/mkbootimg.mk
 
 # Partitions
